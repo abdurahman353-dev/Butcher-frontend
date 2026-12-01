@@ -95,7 +95,7 @@ export default function PosPage() {
   /**
    * Helper to sanitize table data: ONLY strips id=0 placeholder bills that were
    * never persisted to the database. Real bills (id > 0) from the server are
-   * always kept — they must only disappear on explicit cancel or checkout.
+   * always kept - they must only disappear on explicit cancel or checkout.
    */
   const sanitizeTablesData = useCallback((rawTables: RestaurantTable[]): RestaurantTable[] => {
     return rawTables.map((t) => {

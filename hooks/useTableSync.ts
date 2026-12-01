@@ -37,7 +37,7 @@ const BACKEND_ORIGIN: string =
     (process.env.NEXT_PUBLIC_API_BASE_URL ||
       process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, ""))) ||
   (typeof window !== "undefined" && window.location.hostname.includes("vercel.app")
-    ? "https://btry.westonlogisticsltd.co.ke"
+    ? "https://butchery-backend.wasmer.app"
     : "");
 
 function getToken(): string {
