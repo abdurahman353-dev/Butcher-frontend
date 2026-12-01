@@ -93,19 +93,19 @@ export default function PosPage() {
   useEffect(() => { activeBillRef.current  = activeBill;  }, [activeBill]);
 
   /**
-   * Helper to sanitize table data: ONLY strips id=0 placeholder bills that were
-   * never persisted to the database. Real bills (id > 0) from the server are
-   * always kept - they must only disappear on explicit cancel or checkout.
+   * Sanitizes table data from server/sync. Keeps all persisted active bills
+   * (open/printed) so occupied tables stay red/yellow; only drops unsaved
+   * id=0 placeholders and non-active bills.
    */
   const sanitizeTablesData = useCallback((rawTables: RestaurantTable[]): RestaurantTable[] => {
     return rawTables.map((t) => {
-      // Only keep bills with saved/actual order content. Never show empty ghost bills.
       const validBills = (t.active_bills || []).filter(
         (b) =>
+          b &&
+          b.id > 0 &&
           b.table_id === t.id &&
           b.status !== "cancelled" &&
-          b.status !== "settled" &&
-          ((b.items && b.items.length > 0) || Number(b.total || 0) > 0)
+          b.status !== "settled"
       );
       const totalAmount = validBills.reduce((sum, b) => sum + (Number(b.total) || 0), 0);
       const hasUnprinted = validBills.some((b) => b.status === "open");
