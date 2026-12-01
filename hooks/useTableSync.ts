@@ -37,7 +37,7 @@ const BACKEND_ORIGIN: string =
     (process.env.NEXT_PUBLIC_API_BASE_URL ||
       process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, ""))) ||
   (typeof window !== "undefined" && window.location.hostname.includes("vercel.app")
-    ? "https://butchery-backend-bli5.onrender.com"
+    ? "https://btry.westonlogisticsltd.co.ke"
     : "");
 
 function getToken(): string {
@@ -60,12 +60,12 @@ export function useTableSync({
   enabled = true,
   companyId,
 }: UseTableSyncOptions): void {
-  const isMountedRef    = useRef(true);
-  const isSyncingRef    = useRef(false);
-  const syncTimerRef    = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const debounceTimer   = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const abortCtrlRef    = useRef<AbortController | null>(null);
-  const lastVersionRef  = useRef<number>(0);
+  const isMountedRef = useRef(true);
+  const isSyncingRef = useRef(false);
+  const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortCtrlRef = useRef<AbortController | null>(null);
+  const lastVersionRef = useRef<number>(0);
 
   // Stable callback ref
   const onUpdateRef = useRef(onUpdate);
